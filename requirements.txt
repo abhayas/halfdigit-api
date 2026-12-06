@@ -15,7 +15,6 @@ langchain
 langchain-community
 langchain-core
 langchain-anthropic
-langchain-huggingface
-sentence-transformers
+langchain-google-genai
 faiss-cpu
 langchain_text_splitters

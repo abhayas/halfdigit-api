@@ -11,7 +11,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 # Vector Store & AI
 from langchain_community.vectorstores import FAISS
 from langchain_anthropic import ChatAnthropic
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # Core Components (LCEL)
 from langchain_core.prompts import ChatPromptTemplate
@@ -25,6 +25,9 @@ load_dotenv()
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 if not ANTHROPIC_API_KEY:
     raise ValueError("ANTHROPIC_API_KEY is not set in the environment or .env file.")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+if not GEMINI_API_KEY:
+    raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY is not set in the environment or .env file.")
 
 print(f"LangChain Version: {langchain.__version__}")
 
@@ -61,7 +64,10 @@ print(f"Created {len(chunks)} knowledge chunks.")
 
 # --- 3. CREATE VECTOR STORE ---
 print("Creating vector database...")
-embedding = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+embedding = GoogleGenerativeAIEmbeddings(
+    model="gemini-embedding-001",
+    google_api_key=GEMINI_API_KEY,
+)
 vectorstore = FAISS.from_documents(chunks, embedding)
 retriever = vectorstore.as_retriever()
 
