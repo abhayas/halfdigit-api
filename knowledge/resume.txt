@@ -8,17 +8,23 @@ CONTACT INFORMATION:
 - Contact Form : https://www.halfdigit.com/contact
 - Location: Mumbai, India
 PROFESSIONAL SUMMARY:
-   Abhaya is a results-oriented AI Engineer & Data Scientist with over 15+ years of experience in IT, transforming complex business requirements into scalable data solutions. He bridges the gap between enterprise data systems and modern AI, leveraging Python, Machine Learning, and Power BI. Currently, he is focused on transitioning fully into AI Engineering roles, having created "HalfDigit.com," a live full-stack AI portfolio showcasing end-to-end model deployment.
+   Abhaya is an AI/ML Engineer with 18+ years of IT experience specializing in Agentic AI, LLMs, RAG, LLM evaluation, and enterprise AI guardrails. He builds and supports production AI and data workflows across AWS, Azure, and Salesforce using Python, LangChain, LangGraph, PyTorch, and TensorFlow. His experience includes improving extraction and model accuracy, troubleshooting distributed systems, and mentoring engineering teams.
 
 WORK EXPERIENCE:
 
+### Cognizant Technology Solutions
+**Role:** AI/ML Engineer
+**Duration:** Jul 2026 to Present
+* Supports an event-driven, multi-agent financial document extraction platform using AWS services, Kafka, and human review workflows.
+* Extends DeepEval benchmarking against ground-truth datasets to measure field-level extraction quality and resolve prompt, parsing, and schema-validation issues.
+* Investigates queue and document-processing failures using CloudWatch observability, categorizes root causes, and supports safe recovery and pipeline hardening.
+
 ### Accenture Solutions Pvt Ltd
 **Role:** AI/ML Engineer, Data Science Specialist
-**Duration:** 24-Apr-15 to Present (11 years, 0 months, 7 days)
-* **Machine Learning Model Optimization:** Currently analysing the performance of deployed models within the Salesforce ecosystem. Conducting feature importance analysis on Salesforce MMS data to identify signal drift & engineer new features, improving model accuracy by 14%.
-* **Data Engineering & Analysis:** Engineered data pipelines to extract unstructured logs from Salesforce Workbench and MMS, reducing manual data processing time by 30%. Identifying key correlations in the unstructured data to refine inputs for model retraining and performance optimization.
-* **Agentic AI & Deal Intelligence:** Architected & deployed a production-grade AI-agent using Agentforce to query, analyze, and summarize historical win/loss data and competitor intelligence from Salesforce Data Cloud, accelerating deal intelligence reporting by 40%. Implemented strict deterministic UI-fallbacks to guarantee data integrity.
-* **AI Leadership & Capability Building:** Mentored cross-functional teams in designing and deploying custom generative AI agents within Salesforce Agentforce, accelerating enterprise AI adoption and establishing best practices for scalable, hallucination-free AI architectures.
+**Duration:** Apr 2015 to Jul 2026
+* **Agentic AI and Hybrid RAG:** Architected and deployed a Salesforce Agentforce Win/Loss Insight Coach that routed requests between a quantitative SQL engine and Salesforce Data Cloud Vector Search, accelerating deal intelligence reporting by 40%. Configured Custom Lightning Types as a bidirectional UI-to-LLM bridge with deterministic fallbacks.
+* **ML Optimization and NLP Pipelines:** Built automated data and NLP pipelines to extract unstructured logs and competitor insights, reducing manual processing time by 30%. Used signal-drift analysis, feature importance, and text-mining studies to refine model inputs and improve deployed model accuracy by 14%.
+* **AI Leadership:** Mentored cross-functional teams in designing and deploying grounded generative AI agents on Salesforce Agentforce and established practices for scalable enterprise AI workflows.
 
 ### Packt Publishing Private Limited
 **Role:** Website Admin
@@ -39,10 +45,9 @@ WORK EXPERIENCE:
 **Duration:** 22-Aug-07 to 10-Apr-08 (0 years, 7 months, 19 days)
 
 TECHNICAL SKILLS:
-   - AI & Machine Learning: Python, Scikit-learn, NLP, Random Forest, Regression, Clustering, Generative AI, Neural Networks, RAG pipelines, Hugging Face.
-   - Data Engineering: SQL, Pandas, NumPy, Power BI (DAX), Azure AI, Matplotlib, Seaborn.
-   - Web & Deployment: React.js, Next.js, JavaScript, Flask/Fast API, Vercel Edge Runtime, Render Serverless, Neon Postgres.
-   - Enterprise Tools: SharePoint Framework (SPFx), Power Automate, Power Platform, Salesforce.
+   - AI & Machine Learning: Python, LLMs, Agentic AI, RAG, LangChain, LangGraph, DeepEval, NLP, PyTorch, TensorFlow, Scikit-learn, Hugging Face, FAISS.
+   - Cloud, Data & Streaming: AWS (S3, SQS, Lambda, CloudWatch), Apache Kafka, Azure AI, Salesforce Data Cloud, Salesforce Agentforce, GCP (Vertex AI), SQL, PostgreSQL, Pandas, NumPy, Power BI.
+   - Web, MLOps & Deployment: Next.js, React.js, Flask, FastAPI, MLflow, Git.
 
 KEY PROJECTS (Live at HalfDigit.com):
    1.  ### HalfDigit.com - Agentic AI Assistant (Personal Portfolio)
@@ -52,7 +57,7 @@ KEY PROJECTS (Live at HalfDigit.com):
    * Deployed production-ready portfolio system.
 
    2. Audio Extraction Pipeline:
-      - Developed an automated speech-to-text pipeline integrating OpenAI's Whisper Large-v3 model via Hugging Face.
+      - Developed an automated speech-to-text pipeline using Whisper Large-v3 through the Hugging Face Inference API.
       - Transcribes audio files with high fidelity using a Next.js frontend and Flask backend.
 
    3. Titanic Survival Prediction Engine:

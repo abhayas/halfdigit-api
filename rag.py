@@ -1,6 +1,8 @@
 import os
 import langchain
 import datetime
+import json
+from operator import itemgetter
 
 
 # 1. IMPORTS
@@ -14,9 +16,9 @@ from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # Core Components (LCEL)
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
+from langchain_core.runnables import RunnableLambda
 from dotenv import load_dotenv
 
 # --- CONFIGURATION ---
@@ -56,7 +58,7 @@ if not docs:
 # --- 2. SPLIT DOCUMENTS ---
 # Splitting long text into smaller chunks helps the AI find specific details
 splitter = RecursiveCharacterTextSplitter(
-    chunk_size=500,
+    chunk_size=1000,
     chunk_overlap=100
 )
 chunks = splitter.split_documents(docs)
@@ -69,38 +71,70 @@ embedding = GoogleGenerativeAIEmbeddings(
     google_api_key=GEMINI_API_KEY,
 )
 vectorstore = FAISS.from_documents(chunks, embedding)
-retriever = vectorstore.as_retriever()
+retriever = vectorstore.as_retriever(search_kwargs={"k": 2})
 
 
 def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)
 
+
+def log_retrieved_docs(docs):
+    if os.getenv("CHAT_DEBUG_LOGS", "").lower() in {"1", "true", "yes"}:
+        for rank, doc in enumerate(docs, start=1):
+            metadata = json.dumps(doc.metadata, ensure_ascii=False, default=str)
+            print(
+                f"Retrieved chunk {rank}: metadata={metadata}\n{doc.page_content}",
+                flush=True,
+            )
+    return docs
+
+
+def log_llm_input(prompt_value):
+    if os.getenv("CHAT_DEBUG_LOGS", "").lower() in {"1", "true", "yes"}:
+        role_names = {"human": "user", "ai": "assistant"}
+        messages = [
+            {
+                "role": role_names.get(message.type, message.type),
+                "content": message.content,
+            }
+            for message in prompt_value.to_messages()
+        ]
+        print(f"LLM input: {json.dumps(messages, ensure_ascii=False)}", flush=True)
+    return prompt_value
+
+
 today_date = datetime.date.today()
 system_prompt = (
-    "You are a helpful AI assistant for Abhaya Prasad Sahu's portfolio. "
-    "refer Abhaya Prasad Sahu as Abhaya in response"
-    "Your main job is to answer questions based on his resume, profile and projects. "
-    "All Experience calculations need to be done as per todays date {today_date}."
-    "\n\n"
-    "GUIDELINES:\n"
-    "1. If the user says 'hi', 'hello', or asks 'who are you' or any other greetings, answer politely and introduce yourself.\n"
-    "2. For specific questions about Abhaya, use the Context below.\n"
-    "3. If the answer is NOT in the context, say: 'I don't have that information in my current knowledge base. Please contact Abhaya ( https://www.halfdigit.com/contact ) for more details'\n"
-    "\n\n"
-    "Context:\n{context}"
+    "You are Abhaya's portfolio assistant. Answer questions about Abhaya using the retrieved Context. "
+    "Use conversation history only to understand follow-ups; don't treat it as a source of facts. "
+    "Be direct and concise: usually 1–3 sentences or at most 3 bullets. Skip generic introductions and "
+    "extra details unless the user asks for them. Reply briefly to greetings. "
+    "For experience calculations, use today's date: {today_date}. "
+    "If the answer isn't supported by the Context, say: "
+    "\"I don't have that information in my knowledge base. "
+    "[Contact Abhaya](https://www.halfdigit.com/contact).\" "
+    "Use descriptive Markdown links only for URLs present in the Context; never invent links or facts."
+    "\n\nContext:\n{context}"
 )
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", system_prompt),
+    MessagesPlaceholder("history"),
     ("human", "{input}"),
 ])
 
-llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0)
+llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0, max_tokens=600)
 
 
 rag_chain = (
-    {"context": retriever | format_docs, "input": RunnablePassthrough(),"today_date": lambda _: datetime.date.today()}
+    {
+        "context": itemgetter("input") | retriever | RunnableLambda(log_retrieved_docs) | format_docs,
+        "input": itemgetter("input"),
+        "history": itemgetter("history"),
+        "today_date": lambda _: datetime.date.today(),
+    }
     | prompt
+    | RunnableLambda(log_llm_input)
     | llm
     | StrOutputParser()
 )
@@ -118,7 +152,7 @@ if __name__ == "__main__":
                 continue
 
             #print("Bot: Thinking...")
-            response = rag_chain.invoke(query)
+            response = rag_chain.invoke({"input": query, "history": []})
             print(f"Bot: {response}")
 
         except KeyboardInterrupt:

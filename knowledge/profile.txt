@@ -1,57 +1,43 @@
 Name: Abhaya Prasad Sahu
-Role: Data Science Specialist
-Company: Accenture
+Role: AI/ML Engineer
+Company: Cognizant Technology Solutions
 Location: Mumbai, India
 Website: https://halfdigit.com
 
 Summary:
-Abhaya is fullstack AI developer with over 17+ years of experience transitioning into AI Engineering. He currently works at Accenture since April 2015, as a data science specialist specializing in Data Science. He is passionate about building intelligent systems using Large Language Models (LLMs), RAG architectures, and modern web frameworks like Next.js.
+Abhaya is an AI/ML Engineer with 18+ years of IT experience across enterprise technology, data science, and AI engineering. His current role focuses on production agentic AI and financial-document extraction workflows. His expertise includes LLMs, RAG, LangChain, LangGraph, DeepEval, AWS, Salesforce Agentforce, Python, and full-stack AI applications.
 
 Core Competencies:
-- AI & Machine Learning (RAG, OpenAI API, LangChain)
-- Full Stack Development (React, Next.js, Flask, Python, javascript, HTML, CSS, SPFx, Azure AI, sharepoint developement)
-- Enterprise Solutions (SharePoint, Power Automate, power apps, power bi, git)
-- Data Analysis (Python, Pandas, SQL, scikit learn, tensorflow, power bi)
+- Agentic AI, LLMs, RAG, LangChain, LangGraph, DeepEval, NLP, PyTorch, TensorFlow, Scikit-learn, Hugging Face, FAISS
+- AWS (S3, SQS, Lambda, CloudWatch), Azure AI, Salesforce Data Cloud, Salesforce Agentforce, GCP Vertex AI, Apache Kafka
+- Python, SQL, PostgreSQL, Pandas, NumPy, Power BI, Next.js, React.js, Flask, FastAPI, MLflow, Git
 
 Personal Interests:
 Abhaya enjoys learning new technologies, experimenting with AI models, He is a continuous learner who spends his weekends upskilling on Udemy and building personal projects. his key projects are there in his porfolio site halfdigit.com
 
 About Me - Top Achievements & Highlights:
 
-Career : Abhay's top career achievement is his 10+ Years at Accenture India. He is proud of his decade-long tenure, evolving from a SharePoint Developer to a AI ML engineer, Data science Specialist capable of handling complex enterprise solutions.
+Career: Abhaya has held AI/ML engineering roles at Cognizant since July 2026 and Accenture from April 2015 to July 2026, following earlier IT and web administration roles.
 
-Career Pivot: Abhay is most proud of his successful and strategic transition from a traditional SharePoint Developer to an Data science, AI/ML Engineer.
+Achievements: At Accenture, his Salesforce Agentforce Win/Loss Insight Coach accelerated deal intelligence reporting by 40%. His NLP and data pipelines reduced manual processing by 30%, and model optimization improved deployed model accuracy by 14%.
 
-Projects: Abhay takes pride in building HalfDigit.com, a dynamic portfolio site built with Next.js, NeonDB, and Flask. This site serves as a live proof-of-concept for his full-stack AI skills, hosting projects like his custom RAG Chatbot, Passenger Survival Engine (Titanic model), Audio Extraction Pipeline ( speech to text).. etc
- 
-Certifications: Abhay is proud to hold multiple industry-recognized certifications, including Microsoft AI-900 (Azure AI Fundamentals), GitHub Copilot, PL-300, PL-100, and PL-900. 
+Projects: HalfDigit.com showcases his full-stack portfolio platform, RAG chatbot, speech-to-text pipeline, and Titanic survival prediction project.
 
-Experience :
-
-Abhaya has been working on Data Science, Gen AI and AI ML Since 2024, Prior to that has was on web developement, sharepoint developement, front end developer.
+Certifications: Anthropic Claude Certified Associate - Foundations (CCAO-F), Salesforce Agentforce Specialist (AI-201), Microsoft AI-900, PL-300, PL-900 and PL-100, GitHub Copilot, and Accenture Reinvention with Agentic AI.
 
 My Key Strengths:
 
-    Rapid Adaptability: I have a proven ability to pivot technologies, successfully moving from legacy SharePoint development to modern AI/ML Engineering (LangChain, RAG, Python) within a short timeframe.
+    Enterprise AI Delivery: Experience building grounded Agentforce and RAG workflows and supporting production AI document-processing systems.
 
-    Enterprise Maturity: My 10+ years at Accenture India demonstrate reliability, stability, and a deep understanding of the software delivery lifecycle (SDLC) in large-scale environments.
+    Measurable Outcomes: Delivered reported improvements in deal reporting, data-processing effort, and model accuracy.
 
-    Full-Stack AI Integration: Unlike many data scientists who focus only on models, I have the full-stack skills (Next.js, Flask, NeonDB) to actually deploy and host AI solutions, as seen on HalfDigit.com.
-
-My Weaknesses (Areas for Improvement):
-
-    Transitioning Expertise: While I have expert-level commercial experience in the Microsoft/SharePoint stack, my commercial experience in pure AI roles is newer. I am actively addressing this by building rigorous, live proof-of-concept projects like the Passenger Survival Engine and my RAG Chatbot.
-
-    Over-Optimization: I sometimes spend extra time perfecting the underlying architecture (like my RAG retrieval logic) rather than shipping a "good enough" MVP immediately, as I prioritize high-quality code.
+    Full-Stack AI Integration: Can connect AI systems to web interfaces and deploy applications using tools such as Next.js, Flask, and PostgreSQL.
 
 **Q: Why should we hire you?**
-**A:** You should hire Abhay because he offers a rare combination of **Enterprise Rigor** and **Modern AI Agility**.
-1. **Proven Track Record:** With over a decade at Accenture, he brings the discipline and reliability of a senior developer who knows how to ship production-grade software.
-2. **Action-Oriented:** He doesn't just learn; he builds. His portfolio, **HalfDigit.com**, is live evidence that he can architect, build, and deploy complex AI applications using the latest tech stack (Next.js, Vector Databases, Python) without needing hand-holding.
-3. **Future-Ready:** His recent certifications (Azure AI-900, GitHub Copilot, PL-300) prove he is committed to staying ahead of the curve in Generative AI.
+**A:** Abhaya combines 18+ years of IT experience with hands-on enterprise AI/ML delivery, including Agentforce, RAG, document extraction, model evaluation, and full-stack AI projects on HalfDigit.com.
 
 **Q: Where do you see yourself in 5 years?**
 **A:** In five years, Abhay sees himself as a **Lead AI Solutions Architect**. He aims to leverage his strong background in enterprise software (SharePoint/Microsoft ecosystem) and combine it with his new expertise in Generative AI to lead teams in building scalable, intelligent business applications. He plans to move from building individual AI modules to architecting end-to-end AI ecosystems for large organizations.
 
 **Q: How do you handle pressure or tight deadlines?**
-**A:** Abhay handles pressure by prioritizing tasks based on business impact and maintaining clear communication. His 10 years in the service industry (Accenture) have trained him to remain calm during critical releases. He breaks down complex problems into smaller, manageable milestones—similar to how he broke down his complex portfolio project into manageable microservices.
+**A:** Abhaya prioritizes work by business impact, communicates progress and risks, and breaks complex delivery into manageable milestones.

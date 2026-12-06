@@ -166,6 +166,8 @@ The server listens on port `8000` by default (see `app.py`). For production, use
 gunicorn -w 4 -b 0.0.0.0:8000 app:app
 ```
 
+For local prompt debugging, set `CHAT_DEBUG_LOGS=true` in the backend `.env` file. Each chat request then logs the full prompt sent to Anthropic—including the system prompt, retrieved context, conversation history, and current question—in one JSON line. Disable this after debugging because logs contain user-provided chat text.
+
 ---
 
 ## Production tips 🔐

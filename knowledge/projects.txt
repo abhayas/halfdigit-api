@@ -60,7 +60,7 @@ Projects live on halfdigit:
    front end code : https://github.com/abhayas/halfdigit-web/blob/main/app/speech-to-text/page.jsx
    backend code : https://github.com/abhayas/halfdigit-api/blob/main/app.py
 
-   Tech Stack: OpenAI Whisper (Large-v3), Hugging Face Inference API, Python, Flask, Next.js.
+   Tech Stack: Whisper Large-v3, Hugging Face Inference API, Python, Flask, Next.js.
 
    Description:
    An automated pipeline designed to convert unstructured audio data into structured text. It bridges a Next.js frontend with high-performance inference clusters to provide accurate transcriptions.
@@ -79,7 +79,7 @@ Projects live on halfdigit:
    backend code : https://github.com/abhayas/halfdigit-api/blob/main/rag.py
 
    Role: AI Engineer & Full Stack Developer
-   Tech Stack: Python, Flask, LangChain, OpenAI GPT-4o-mini, FAISS, React.js, Tailwind CSS.
+   Tech Stack: Python, Flask, LangChain, Anthropic Claude, Gemini Embeddings, FAISS, React.js, Tailwind CSS.
 
    Description:
    A custom conversational AI agent embedded directly into the HalfDigit.com site. This bot acts as an interactive resume, using Retrieval-Augmented Generation (RAG) to answer specific questions about Abhaya's background, reducing hallucinations by grounding responses in factual text data.
@@ -87,12 +87,12 @@ Projects live on halfdigit:
    Technical Architecture:
    1. RAG Pipeline: Uses LangChain to orchestrate retrieval. The knowledge base consists of structured text files (Resume, Projects, Profile) indexed for semantic search.
    2. Vector Database: Integrated FAISS (Facebook AI Similarity Search) for low-latency, efficient document retrieval without external database dependency.
-   3. Backend Logic: Built on Flask, utilizing OpenAI's 'gpt-4o-mini' for generation and 'text-embedding-3-small' for creating embeddings.
+   3. Backend Logic: Built with Flask and LangChain. Anthropic Claude generates chat responses, while Google Gemini Embeddings create vectors for semantic retrieval.
    4. Frontend UI: A custom React.js floating widget with auto-scrolling, "typing" indicators, and responsive design.
 
    Key Achievements:
    - "Meta-Awareness": The bot understands its own architecture and can explain how it was built.
-   - Cost Optimization: Designed to run efficiently on free-tier infrastructure using local vector storage and mini-model variants.
+   - Provider Separation: Uses Anthropic for chat generation, Gemini for embeddings, and FAISS for local vector search.
 
 
    ---
@@ -109,15 +109,15 @@ Projects live on halfdigit:
 
    PROJECT 5: Enterprise Document Chat
    Status: In Development (Building)
-   Tech Stack: OpenAI, LangChain, Vector Database (Pinecone/Chroma).
+   Tech Stack: LLM API, LangChain, Vector Database.
 
    Description:
    A planned RAG system that allows secure Q&A against user-uploaded PDF documentation, simulating an enterprise search environment.
 
    PROJECT 6: Salesforce Agentforce Win/Loss Copilot
-   Status: Completed (Sandbox Environment)
+   Status: Production deployment (per Abhaya's updated resume)
    Tech Stack: Salesforce Agentforce, Data Cloud (Vector Search), Lightning Web Components (LWC), Apex, LLM.
 
    Description:
-   A custom generative AI agent built to analyze enterprise sales performance. Engineered a Lightning Web Component (LWC) UI that interrupts the standard chat to dynamically collect structured filter criteria (Market, Industry). This data feeds an Apex backend that executes a hybrid vector search against Salesforce Data Cloud, ensuring the LLM's final summaries are highly relevant and grounded in factual sales data.
+   A production Salesforce Agentforce Win/Loss Insight Coach that routes requests between a quantitative SQL engine and Salesforce Data Cloud Vector Search. Custom Lightning Types provide a bidirectional UI-to-LLM bridge with deterministic fallbacks. Accelerated deal intelligence reporting by 40%.
    

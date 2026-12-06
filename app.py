@@ -183,16 +183,39 @@ def speech_to_text():
         return jsonify({"error": str(e)}), 500
 
 # --- RAG CHATBOT (Consolidated) ---
+MAX_HISTORY_MESSAGES = 12
+
 @app.route('/chat-about-me', methods=['POST'])
 def chat_about_me():
-    data = request.json
- 
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Request body must be a JSON object."}), 400
+
     user_query = data.get('query') or data.get('message')
+    if not isinstance(user_query, str) or not user_query.strip():
+        return jsonify({"error": "A non-empty query is required."}), 400
+
+    history = data.get("history", [])
+    if not isinstance(history, list):
+        return jsonify({"error": "History must be a list of messages."}), 400
+    history = history[-MAX_HISTORY_MESSAGES:]
+    if any(
+        not isinstance(message, dict)
+        or message.get("role") not in {"user", "assistant"}
+        or not isinstance(message.get("content"), str)
+        for message in history
+    ):
+        return jsonify({"error": "Each history message needs a user/assistant role and string content."}), 400
+
     source = data.get('source', 'direct') # Track if they came from LinkedIn
     
     # 1. Generate Response via RAG
+    rag_input = {
+        "input": user_query.strip(),
+        "history": history,
+    }
     try:
-        response = rag_chain.invoke(user_query)
+        response = rag_chain.invoke(rag_input)
     except Exception as e:
         print(f"RAG Error: {e}")
         return jsonify({"error": "AI is thinking too hard..."}), 500
